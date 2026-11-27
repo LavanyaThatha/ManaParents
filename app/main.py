@@ -26,7 +26,40 @@ from app.auth import verify_password
 from fastapi.staticfiles import StaticFiles
 from app.config import settings
 
-app = FastAPI()
+#app = FastAPI()
+
+from contextlib import asynccontextmanager
+
+def create_default_admin():
+    if not settings.ADMIN_EMAIL or not settings.ADMIN_PASSWORD:
+        return
+
+    db = SessionLocal()
+    try:
+        admin = db.query(User).filter(
+            User.email == settings.ADMIN_EMAIL
+        ).first()
+
+        if not admin:
+            db.add(User(
+                name="Admin",
+                email=settings.ADMIN_EMAIL,
+                password_hash=hash_password(settings.ADMIN_PASSWORD),
+                role="ADMIN"
+            ))
+            db.commit()
+    finally:
+        db.close()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    create_default_admin()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     SessionMiddleware,
@@ -684,40 +717,3 @@ def admin_dashboard(
 
         }
     )
-
-@app.get("/create-admin")
-def create_admin():
-
-    db = SessionLocal()
-
-    admin = db.query(
-        User
-    ).filter(
-        User.email == "admin@manaparents.com"
-    ).first()
-
-    if not admin:
-
-        admin = User(
-
-            name="Admin",
-
-            email=settings.ADMIN_EMAIL,
-
-            password_hash=hash_password(
-                settings.ADMIN_PASSWORD
-            ),
-
-            role="ADMIN"
-        )
-
-        db.add(admin)
-
-        db.commit()
-
-    db.close()
-
-    return {
-        "message":
-        "Admin Created Successfully"
-    }
