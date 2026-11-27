@@ -1,0 +1,372 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Dashboard</h2>
+
+    <p>
+
+        Welcome
+
+        {% if role == "PARENT" %}
+
+        {{ profile.parent_name }}
+
+        {% elif role == "PROVIDER" %}
+
+        {{ profile.profession }}
+
+        {% endif %}
+
+        </p>
+
+    <hr>
+
+    {% if not profile %}
+
+        <div class="alert">
+
+            Profile not created yet.
+
+        </div>
+
+        <a href="/create-profile">
+
+            <button type="button">
+                Create Profile
+            </button>
+
+        </a>
+
+    {% else %}
+
+        <div class="dashboard-section">
+
+            <h3>Profile Details</h3>
+
+            <div class="profile-grid">
+
+                {% if role == "PARENT" %}
+
+                <div class="profile-card">
+                    <label>Name</label><br>
+                    {{ profile.parent_name }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Age</label><br>
+                    {{ profile.age }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Phone</label><br>
+                    {{ profile.phone }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Village</label><br>
+                    {{ profile.village }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Address</label><br>
+                    {{ profile.address }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Medical Notes</label><br>
+                    {{ profile.medical_notes }}
+                </div>
+
+                {% endif %}
+
+                {% if role == "PROVIDER" %}
+
+                <div class="profile-card">
+                    <label>Profession</label><br>
+                    {{ profile.profession }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Phone</label><br>
+                    {{ profile.phone }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Village</label><br>
+                    {{ profile.village }}
+                </div>
+
+                <div class="profile-card">
+                    <label>Experience</label><br>
+                    {{ profile.experience }} Years
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-section">
+
+            {% if role == "PARENT" %}
+
+<hr>
+
+<div class="dashboard-section">
+
+    <h3>Create Request</h3>
+
+    <form action="/create-request"
+          method="post">
+
+        <table class="request-form-table">
+
+            <tr>
+
+                <td>
+                    Problem Description
+                </td>
+
+                <td>
+
+                    <input
+                        type="text"
+                        name="problem"
+                        placeholder="Enter Problem"
+                        required>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+                    Provider
+                </td>
+
+                <td>
+
+                    <select
+                        name="provider_id"
+                        required>
+
+                        <option value="">
+
+                            Select Provider
+
+                        </option>
+
+                        {% for provider,user in providers %}
+
+                            <option
+                                value="{{ provider.id }}">
+
+                                {{ user.name }}
+
+                                ({{ provider.profession }},
+
+                                {{ provider.experience }} Years)
+
+                                -
+
+                                {{ provider.village }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <br>
+
+        <button type="submit">
+
+            Create Request
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+<hr>
+
+<div class="dashboard-section">
+
+    <h3>Requests</h3>
+
+    <table class="request-table">
+
+        <thead>
+
+            <tr>
+
+                <th>S.No</th>
+
+                <th>Problem</th>
+
+                <th>Provider</th>
+
+                <th>Status</th>
+
+                {% if role == "PROVIDER" %}
+                <th>Update Status</th>
+                {% endif %}
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if requests %}
+
+            {% for req in requests %}
+
+            <tr>
+
+                <td>
+
+                    {{ loop.index }}
+
+                </td>
+
+                <td>
+
+                    {{ req.problem }}
+
+                </td>
+
+                <td>
+
+                    {{ req.provider_name }} 
+
+                </td>
+
+                <td>
+
+                    {{ req.status }}
+
+                </td>
+
+                {% if role == "PROVIDER" %}
+
+                <td>
+
+                    <form
+                      action="/update-request-status"
+                      method="post">
+
+                        <input
+                            type="hidden"
+                            name="request_id"
+                            value="{{ req.id }}">
+
+                        <select
+                            name="status">
+
+                            <option value="OPEN"
+                                {% if req.status=="OPEN" %}
+                                selected
+                                {% endif %}>
+                                OPEN
+                            </option>
+
+                            <option value="IN_PROGRESS"
+                                {% if req.status=="IN_PROGRESS" %}
+                                selected
+                                {% endif %}>
+                                IN PROGRESS
+                            </option>
+
+                            <option value="CLOSED"
+                                {% if req.status=="CLOSED" %}
+                                selected
+                                {% endif %}>
+                                CLOSED
+                            </option>
+
+                        </select>
+
+                        <button type="submit">
+
+                            Update
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+                {% endif %}
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                {% if role == "PROVIDER" %}
+
+                    <td colspan="5">
+
+                        No Requests Found
+
+                    </td>
+
+                {% else %}
+
+                    <td colspan="4">
+
+                        No Requests Found
+
+                    </td>
+
+                {% endif %}
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+        </div>
+
+    {% endif %}
+
+    <hr>
+
+    
+
+    <div class="link-container">
+
+        <a href="/logout">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Admin Dashboard</h2>
+
+    <hr>
+
+    <h3>Platform Statistics</h3>
+
+    <table class="request-table">
+
+        <tr>
+            <th>Total Parents</th>
+            <td>{{ total_parents }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Providers</th>
+            <td>{{ total_providers }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Requests</th>
+            <td>{{ total_requests }}</td>
+        </tr>
+
+        <tr>
+            <th>Open Requests</th>
+            <td>{{ open_requests }}</td>
+        </tr>
+
+        <tr>
+            <th>In Progress</th>
+            <td>{{ in_progress }}</td>
+        </tr>
+
+        <tr>
+            <th>Closed Requests</th>
+            <td>{{ closed_requests }}</td>
+        </tr>
+
+    </table>
+
+    <hr>
+
+    <h3>Parent Statistics</h3>
+
+    <table class="request-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+
+                <th>Village</th>
+
+                <th>Raised</th>
+
+                <th>Completed</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for parent in parent_stats %}
+
+            <tr>
+
+                <td>{{ parent.name }}</td>
+
+                <td>{{ parent.village }}</td>
+
+                <td>{{ parent.raised }}</td>
+
+                <td>{{ parent.completed }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <h3>Provider Statistics</h3>
+
+    <table class="request-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Profession</th>
+
+                <th>Village</th>
+
+                <th>Assigned</th>
+
+                <th>Completed</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for provider in provider_stats %}
+
+            <tr>
+
+                <td>{{ provider.profession }}</td>
+
+                <td>{{ provider.village }}</td>
+
+                <td>{{ provider.assigned }}</td>
+
+                <td>{{ provider.completed }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <div class="link-container">
+
+        <a href="/logout">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

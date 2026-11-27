@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Create Profile</h2>
+
+    <form action="/create-profile" method="post">
+
+        {% if role == "PARENT" %}
+
+        <label>Parent Name</label>
+
+        <input
+            type="text"
+            name="parent_name"
+            required>
+
+        <br><br>
+
+        <label>Age</label>
+
+        <input
+            type="number"
+            name="age"
+            required>
+
+        <br><br>
+
+        <label>Phone</label>
+
+        <input
+            type="text"
+            name="phone"
+            required>
+
+        <br><br>
+
+        <label>Village</label>
+
+        <input
+            type="text"
+            name="village"
+            required>
+
+        <br><br>
+
+        <label>Address</label>
+
+        <textarea
+            name="address"
+            rows="4"></textarea>
+
+        <br><br>
+
+        <label>Medical Notes</label>
+
+        <textarea
+            name="medical_notes"
+            rows="4"></textarea>
+
+        <br><br>
+
+        {% endif %}
+
+        {% if role == "PROVIDER" %}
+
+        <label>Profession</label>
+
+        <select name="profession">
+
+            <option value="Nurse">
+                Nurse
+            </option>
+
+            <option value="Doctor">
+                Doctor
+            </option>
+
+            <option value="Technician">
+                Technician
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label>Phone</label>
+
+        <input
+            type="text"
+            name="phone"
+            required>
+
+        <br><br>
+
+        <label>Village</label>
+
+        <input
+            type="text"
+            name="village"
+            required>
+
+        <br><br>
+
+        <label>Years of Experience</label>
+
+        <input
+            type="number"
+            name="experience"
+            required>
+
+        <br><br>
+
+        {% endif %}
+
+        <button type="submit">
+
+            Save Profile
+
+        </button>
+
+    </form>
+
+    <div class="link-container">
+
+        <br>
+
+        <a href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
