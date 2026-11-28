@@ -1,31 +1,5 @@
-import os # app/config.py
+# app/config.py
 
-class Settings:
-
-    SECRET_KEY = (
-        "my-super-secret-key"
-    )
-
-    DATABASE_URL = (
-        "sqlite:///./mana_parents.db"
-    )
-
-    ADMIN_EMAIL = (
-        "admin@manaparents.com"
-    )
-
-    ADMIN_PASSWORD = (
-        "admin123"
-    )
-
-    REQUEST_PAGE_SIZE = 10
-
-settings = Settings()
-
-
-
-'''
-#Future Ready Version after deploying
 import os
 
 class Settings:
@@ -40,5 +14,14 @@ class Settings:
         "sqlite:///./mana_parents.db"
     )
 
+    ADMIN_EMAIL = os.getenv(
+        "ADMIN_EMAIL",
+        "admin@manaparents.com"
+    )
+
+    ADMIN_PASSWORD = os.getenv(
+        "ADMIN_PASSWORD",
+        "admin123"
+    )
+
 settings = Settings()
-'''
