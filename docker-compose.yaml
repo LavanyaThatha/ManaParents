@@ -1,0 +1,11 @@
+services:
+
+  web:
+
+    build: .
+
+    container_name: mana-parents
+
+    ports:
+
+      - "8000:8000"
