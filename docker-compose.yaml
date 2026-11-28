@@ -9,3 +9,39 @@ services:
     ports:
 
       - "8000:8000"
+
+    environment:
+
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/manaparents
+
+    depends_on:
+
+      - db
+
+  db:
+
+    image: postgres:16
+
+    container_name: manaparents-db
+
+    restart: always
+
+    environment:
+
+      POSTGRES_DB: manaparents
+
+      POSTGRES_USER: postgres
+
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+
+      - "5432:5432"
+
+    volumes:
+
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+
+  postgres_data:
