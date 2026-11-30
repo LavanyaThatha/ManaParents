@@ -1,46 +1,76 @@
 # Mana Parents
 
-A FastAPI-based elder care service platform.
+Mana Parents is a web application that helps families connect with care providers for elderly support services.
 
 ## Features
 
-- User Authentication
-- Parent Profiles
-- Provider Profiles
-- Admin Dashboard
-- Service Request Management
-- Status Tracking
-
-## Roles
-
-### Parent
-
-- Create Profile
-- Raise Requests
-- Track Request Status
-
-### Provider
-
-- Create Profile
-- View Assigned Requests
-- Update Request Status
-
-### Admin
-
-- Monitor Parent Statistics
-- Monitor Provider Statistics
-- View Request Analytics
+- User registration and login
+- Role-based access (Parent, Provider, Admin)
+- Parent profile management
+- Provider profile management
+- Create and manage service requests
+- Request status tracking
+- Admin dashboard with statistics
 
 ## Tech Stack
 
 - Python
 - FastAPI
+- PostgreSQL
 - SQLAlchemy
-- SQLite
 - Jinja2
-- HTML/CSS
+- Docker
+- Docker Compose
+- GitHub Actions
+- Render
 
-## Run
+## User Roles
+
+### Parent
+- Create profile
+- Raise service requests
+- Track request status
+
+### Provider
+- Create profile
+- View assigned requests
+- Update request status
+
+### Admin
+- Monitor requests
+- View parent statistics
+- View provider statistics
+
+## Request Workflow
+
+```text
+Parent
+   ↓
+Create Request
+   ↓
+Provider
+   ↓
+Update Status
+   ↓
+Admin Monitoring
+```
+
+## Run Locally
 
 ```bash
-uvicorn app.main:app --reload
+docker compose up
+```
+
+Open:
+
+```text
+http://localhost:8000
+```
+
+## Live Demo
+
+Add your Render URL here
+
+## Author
+
+Lavanya Thatha
